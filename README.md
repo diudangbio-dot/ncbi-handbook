@@ -1,6 +1,7 @@
 # Hướng dẫn sử dụng NCBI toàn tập cho người mới / The Complete Guide to NCBI for Beginners
 
 **Tác giả / Author:** Lưu Diệu Kiên (Luu Dieu Kien)  
+**DOI vĩnh viễn / Permanent DOI (Zenodo):** [10.5281/zenodo.24775872](https://doi.org/10.5281/zenodo.24775872) ([Zenodo Record](https://zenodo.org/records/24775872))  
 **Giấy phép / License:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Free to read, learn, and share non-commercially with attribution)  
 **Trang giới thiệu & tải sách / Website:** https://diudangbio-dot.github.io/ncbi-handbook/
 
