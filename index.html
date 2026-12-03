@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hướng dẫn sử dụng NCBI toàn tập cho người mới | The Complete Guide to NCBI for Beginners — Lưu Diệu Kiên</title>
+  <meta name="description" content="Giáo trình tự học NCBI (National Center for Biotechnology Information) miễn phí song ngữ Việt–Anh (471 trang VN & 477 trang EN, 28 chương, 75 ảnh giao diện thật, 8 phụ lục và bộ thực hành ngoại tuyến) do Lưu Diệu Kiên biên soạn.">
+  <meta name="keywords" content="hướng dẫn sử dụng NCBI, NCBI tiếng Việt, tự học tin sinh học, PubMed, BLAST, Primer-BLAST, ClinVar, GEO, SRA, PubChem, GenBank, RefSeq, EDirect, NCBI handbook free PDF, Lưu Diệu Kiên">
+  <meta name="author" content="Lưu Diệu Kiên (Luu Dieu Kien)">
+  <link rel="canonical" href="https://diudangbio-dot.github.io/ncbi-handbook/">
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="Hướng dẫn sử dụng NCBI toàn tập cho người mới (Bản Việt 471 tr. & Bản Anh 477 tr.)">
+  <meta property="og:description" content="Giáo trình thực hành NCBI miễn phí cho người mới: PubMed, Gene, RefSeq, BLAST, Primer-BLAST, CDD, iCn3D, ClinVar, GEO, SRA, PubChem, EDirect & 4 dự án tổng hợp. Tác giả: Lưu Diệu Kiên.">
+  <meta property="og:image" content="https://diudangbio-dot.github.io/ncbi-handbook/images/01_Bia_Sach_NCBI_VN.png">
+  <meta property="og:url" content="https://diudangbio-dot.github.io/ncbi-handbook/">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "Hướng dẫn sử dụng NCBI toàn tập cho người mới",
+    "alternateName": "The Complete Guide to NCBI for Beginners",
+    "author": {
+      "@type": "Person",
+      "name": "Lưu Diệu Kiên",
+      "alternateName": "Luu Dieu Kien"
+    },
+    "inLanguage": ["vi", "en"],
+    "numberOfPages": 471,
+    "bookFormat": "https://schema.org/EBook",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "datePublished": "2026-12-03",
+    "url": "https://diudangbio-dot.github.io/ncbi-handbook/",
+    "image": "https://diudangbio-dot.github.io/ncbi-handbook/images/01_Bia_Sach_NCBI_VN.png",
+    "description": "Free bilingual Vietnamese and English open-access bioinformatics textbook covering NCBI databases, PubMed, MeSH, Gene, GenBank, RefSeq, Genome, BLAST, Primer-BLAST, CDD, iCn3D, dbSNP, ClinVar, GEO, SRA, PubChem, EDirect, and four capstone projects."
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F2744;
+      --navy-2: #1A3A5C;
+      --crimson: #9E2A2B;
+      --gold: #C59B27;
+      --cream: #FAF8F4;
+      --surface: #FFFFFF;
+      --ink: #1D2430;
+      --muted: #526071;
+      --border: #E2E6EC;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+    }
+    .lang-en { display: none; }
+    body.en .lang-vi { display: none; }
+    body.en .lang-en { display: inline; }
+    body.en div.lang-en, body.en p.lang-en, body.en ul.lang-en, body.en section.lang-en { display: block; }
+    body.en ul.lang-en { display: block; }
+    body:not(.en) div.lang-vi, body:not(.en) p.lang-vi, body:not(.en) ul.lang-vi { display: block; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(15, 39, 68, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--gold);
+      color: #fff;
+    }
+    .nav-wrap {
+      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.03em; color: #fff; text-decoration: none; }
+    .brand span { color: #E5C158; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-link { color: #D7E2EE; text-decoration: none; font-size: 0.88rem; padding: 6px 10px; border-radius: 6px; }
+    .nav-link:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .lang-btn {
+      background: transparent; border: 1px solid rgba(255,255,255,0.35); color: #fff;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.82rem;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.14); }
+
+    .hero {
+      background: linear-gradient(180deg, #0F2744 0%, #163558 100%);
+      color: #fff; padding: 56px 20px 64px;
+      border-bottom: 4px solid var(--crimson);
+    }
+    .hero-grid {
+      max-width: 1120px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 40px; align-items: center;
+    }
+    .kicker {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      color: #E5C158; text-transform: uppercase; margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.9rem, 3.3vw, 2.75rem); line-height: 1.18; font-weight: 800; margin-bottom: 16px; }
+    .subtitle {
+      font-family: 'Source Serif 4', Georgia, serif; font-size: 1.12rem; color: #DDE6F0;
+      margin-bottom: 20px; max-width: 60ch;
+    }
+    .author-line {
+      font-size: 0.94rem; color: #F4E9C9; margin-bottom: 24px;
+      padding-left: 12px; border-left: 3px solid var(--gold);
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.92rem;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: #C83E37; color: #fff; }
+    .btn-secondary { background: #fff; color: var(--navy); }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.45); color: #fff; background: rgba(255,255,255,0.06); }
+    .meta-strip {
+      display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: #C5D4E4; margin-top: 8px;
+    }
+    .covers {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end;
+    }
+    .cover-img {
+      width: 100%; border-radius: 6px; box-shadow: 0 18px 36px rgba(0,0,0,0.42);
+      border: 1px solid rgba(255,255,255,0.16); cursor: zoom-in;
+    }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 48px 20px 72px; }
+    section { margin-bottom: 56px; }
+    .sec-head { margin-bottom: 22px; border-bottom: 2px solid var(--navy); padding-bottom: 8px; }
+    .sec-head h2 { font-size: 1.5rem; color: var(--navy); font-weight: 800; }
+    .sec-head p { color: var(--muted); font-size: 0.94rem; margin-top: 4px; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--navy);
+      border-radius: var(--radius); padding: 18px;
+    }
+    .stat-num { font-size: 1.65rem; font-weight: 800; color: var(--crimson); line-height: 1.1; }
+    .stat-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
+
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .dl-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .dl-tag { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--crimson); }
+    .dl-card h3 { font-size: 1.05rem; color: var(--navy); }
+    .dl-card p { font-size: 0.88rem; color: var(--muted); }
+    .dl-link {
+      display: inline-block; text-align: center; background: var(--navy); color: #fff;
+      padding: 9px 14px; border-radius: 7px; text-decoration: none; font-weight: 600; font-size: 0.88rem;
+    }
+    .dl-link:hover { background: var(--navy-2); }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .gal-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; cursor: zoom-in;
+    }
+    .gal-item img { width: 100%; display: block; border-bottom: 1px solid var(--border); }
+    .gal-cap { padding: 10px 12px; font-size: 0.83rem; color: var(--muted); }
+
+    .part-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 10px; overflow: hidden;
+    }
+    .part-card summary {
+      padding: 14px 18px; cursor: pointer; list-style: none;
+      display: flex; align-items: baseline; gap: 12px; font-weight: 700; color: var(--navy);
+    }
+    .part-card summary::-webkit-details-marker { display: none; }
+    .part-badge {
+      font-size: 0.72rem; background: var(--navy); color: #fff; padding: 3px 8px;
+      border-radius: 4px; letter-spacing: 0.06em; flex-shrink: 0;
+    }
+    .part-body { padding: 0 18px 16px 18px; border-top: 1px solid #EEF1F5; }
+    .ch-list { list-style: none; margin-top: 10px; }
+    .ch-list li { padding: 5px 0; font-size: 0.92rem; border-bottom: 1px dashed #ECEFF4; }
+    .ch-list li:last-child { border-bottom: none; }
+    .ch-num { font-weight: 700; color: var(--crimson); margin-right: 6px; }
+
+    .preface-box {
+      background: var(--surface); border-top: 3px solid var(--gold); border-bottom: 1px solid var(--border);
+      padding: 24px 28px; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.06rem;
+    }
+    .preface-sig { margin-top: 14px; font-weight: 700; color: var(--navy); font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.92rem; }
+
+    .cite-box {
+      background: #F1F4F8; border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem;
+      overflow-x: auto; white-space: pre-wrap;
+    }
+    footer {
+      background: var(--navy); color: #C5D4E4; text-align: center; padding: 28px 20px; font-size: 0.86rem;
+    }
+    footer a { color: #E5C158; }
+
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(10, 18, 30, 0.88); align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">NCBI <span>HANDBOOK</span> · Lưu Diệu Kiên</a>
+      <div class="nav-actions">
+        <a class="nav-link" href="#downloads"><span class="lang-vi">Tải miễn phí</span><span class="lang-en">Free Downloads</span></a>
+        <a class="nav-link" href="#preview"><span class="lang-vi">Xem trang mẫu</span><span class="lang-en">Preview Pages</span></a>
+        <a class="nav-link" href="#toc"><span class="lang-vi">Mục lục 28 chương</span><span class="lang-en">28 Chapters</span></a>
+        <button class="lang-btn" id="langToggle" type="button">EN / VI</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">
+          <span class="lang-vi">GIÁO TRÌNH MỞ MIỄN PHÍ · OPEN-ACCESS BIOINFORMATICS TEXTBOOK</span>
+          <span class="lang-en">FREE OPEN-ACCESS BIOINFORMATICS TEXTBOOK · BILINGUAL EDITION</span>
+        </div>
+        <h1>
+          <span class="lang-vi">Hướng dẫn sử dụng NCBI toàn tập cho người mới</span>
+          <span class="lang-en">The Complete Guide to NCBI for Beginners</span>
+        </h1>
+        <p class="subtitle lang-vi">Giáo trình thực hành tra cứu, phân tích và tự động hóa trên các cơ sở dữ liệu sinh học mở của NCBI (National Center for Biotechnology Information), viết cho cả người chưa có nền tảng sinh học hay lập trình.</p>
+        <p class="subtitle lang-en">A practical, step-by-step open-access handbook for navigating, verifying, and automating workflows across NCBI biological databases, written for absolute beginners.</p>
+        <div class="author-line">
+          <span class="lang-vi"><strong>Tác giả:</strong> Lưu Diệu Kiên · Giấy phép mở <strong>CC BY-NC-SA 4.0</strong> (tải và chia sẻ miễn phí, vui lòng giữ tên tác giả)</span>
+          <span class="lang-en"><strong>Author:</strong> Luu Dieu Kien · Open License <strong>CC BY-NC-SA 4.0</strong> (free to read and share with attribution)</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://drive.google.com/file/d/1windEq7mwnroAQnCuD-QOlg627iwk9XZ/view" target="_blank" rel="noopener">
+            <span class="lang-vi">Tải PDF Tiếng Việt (471 trang)</span>
+            <span class="lang-en">Download Vietnamese PDF (471 pp.)</span>
+          </a>
+          <a class="btn btn-secondary" href="https://drive.google.com/file/d/143CEuJ1s0JDl_ffcyfA4q_N6Jz3Z_GSK/view" target="_blank" rel="noopener">
+            <span class="lang-vi">Tải PDF Tiếng Anh (477 trang)</span>
+            <span class="lang-en">Download English PDF (477 pp.)</span>
+          </a>
+          <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1jpz7LgYMC3OokiEsf-1TZFiytOfqDLL-" target="_blank" rel="noopener">
+            <span class="lang-vi">Mở trọn bộ Google Drive</span>
+            <span class="lang-en">Open Full Drive Folder</span>
+          </a>
+        </div>
+        <div class="meta-strip">
+          <span>PubMed &amp; MeSH</span><span>·</span><span>Gene &amp; RefSeq</span><span>·</span><span>BLAST &amp; Primer-BLAST</span><span>·</span><span>iCn3D &amp; CDD</span><span>·</span><span>ClinVar &amp; dbSNP</span><span>·</span><span>GEO &amp; SRA</span><span>·</span><span>PubChem &amp; EDirect</span>
+        </div>
+      </div>
+      <div class="covers">
+        <img class="cover-img zoomable" src="images/01_Bia_Sach_NCBI_VN.png" alt="Bìa sách Hướng dẫn sử dụng NCBI toàn tập cho người mới — Lưu Diệu Kiên">
+        <img class="cover-img zoomable" src="images/02_Cover_NCBI_Handbook_EN.png" alt="Book cover: The Complete Guide to NCBI for Beginners by Luu Dieu Kien">
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">28</div>
+          <div class="stat-lbl"><span class="lang-vi">Chương thực hành từ cơ bản đến tự động hóa dòng lệnh (9 Phần)</span><span class="lang-en">Hands-on chapters across 9 structured Parts</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">75</div>
+          <div class="stat-lbl"><span class="lang-vi">Ảnh chụp giao diện thật từ NCBI &amp; NLM kèm đường gióng chú thích</span><span class="lang-en">Live annotated screenshots from NCBI &amp; NLM</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">8</div>
+          <div class="stat-lbl"><span class="lang-vi">Phụ lục A–H: 94 đáp án, bảng lệnh, đề kiểm 60 phút &amp; chỉ mục A–Z</span><span class="lang-en">Appendices A–H: 94 answers, CLI tables, 60-min exam &amp; A–Z index</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">44</div>
+          <div class="stat-lbl"><span class="lang-vi">Tệp dữ liệu thật ngoại tuyến để tự chấm bài kiểm tra và 4 dự án</span><span class="lang-en">Offline real-data files for self-grading &amp; 4 capstones</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="sec-head">
+        <h2><span class="lang-vi">Tải trọn bộ tài liệu miễn phí</span><span class="lang-en">Free Open-Access Downloads</span></h2>
+        <p><span class="lang-vi">Toàn bộ mã truy cập, tọa độ hệ gene và 75 ảnh chụp giao diện được kiểm chứng trực tiếp ngày 02/12/2026.</span><span class="lang-en">All accessions, genomic coordinates, and 75 screenshots verified live on December 2, 2026.</span></p>
+      </div>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div>
+            <div class="dl-tag">VIETNAMESE · ẤN BẢN 28 FINAL</div>
+            <h3>Hướng dẫn sử dụng NCBI toàn tập</h3>
+            <p>471 trang · 20,56 MB · 199 bookmark &amp; 523 liên kết PDF hai chiều, trình bày chuẩn sách in 170 × 240 mm.</p>
+          </div>
+          <a class="dl-link" href="https://drive.google.com/file/d/1windEq7mwnroAQnCuD-QOlg627iwk9XZ/view" target="_blank" rel="noopener">Tải PDF Tiếng Việt</a>
+        </div>
+        <div class="dl-card">
+          <div>
+            <div class="dl-tag">ENGLISH · EDITION v1.1 FINAL</div>
+            <h3>The Complete Guide to NCBI for Beginners</h3>
+            <p>477 pages · 17.39 MB · 199 bookmarks &amp; 523 two-way PDF links, 75 English-annotated live screenshots.</p>
+          </div>
+          <a class="dl-link" href="https://drive.google.com/file/d/143CEuJ1s0JDl_ffcyfA4q_N6Jz3Z_GSK/view" target="_blank" rel="noopener">Download English PDF</a>
+        </div>
+        <div class="dl-card">
+          <div>
+            <div class="dl-tag">WORKBOOKS · PHIẾU THỰC HÀNH</div>
+            <h3>Phiếu thực hành &amp; Nhật ký truy vấn</h3>
+            <p>Bản tiếng Việt (15 trang) và bản tiếng Anh (16 trang) để theo dõi tiến độ 28 chương và lưu vết truy vấn tái lập.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <a class="dl-link" style="flex:1;" href="https://drive.google.com/file/d/1EUYYzraLjJUQpIBvg_nBuQzX-Kcmkwyq/view" target="_blank" rel="noopener">Bản Việt</a>
+            <a class="dl-link" style="flex:1;" href="https://drive.google.com/file/d/1dvKvRDTJaCYjmzgPfXTVAgzZE4dzbeXx/view" target="_blank" rel="noopener">English</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div>
+            <div class="dl-tag">OFFLINE PACK · 44 TỆP MẪU</div>
+            <h3>Bộ tự chấm ngoại tuyến &amp; 4 Dự án</h3>
+            <p>Gồm tệp FASTA, TSV, phản hồi API gốc cho 4 dự án Phần IX, 3 ca tự gỡ lỗi Mục 18.5 và bài kiểm tra 60 phút Phụ lục G.</p>
+          </div>
+          <a class="dl-link" href="https://drive.google.com/file/d/1toZoIxmc_WH9rAx2rPJstNQbrJhCIsH8/view" target="_blank" rel="noopener">Tải gói ZIP (57 KB)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="sec-head">
+        <h2><span class="lang-vi">Xem trước các trang mẫu bên trong sách</span><span class="lang-en">Inside the Book: Sample Pages</span></h2>
+        <p><span class="lang-vi">Bấm vào từng ảnh để phóng to kiểm tra chất lượng dàn trang và chú thích giao diện.</span><span class="lang-en">Click any page image to zoom in and inspect typography and annotated screenshots.</span></p>
+      </div>
+      <div class="gallery">
+        <div class="gal-item"><img class="zoomable" src="images/03_Muc_Luc_28_Chuong_VN.png" alt="Mục lục giáo trình"><div class="gal-cap"><span class="lang-vi">Mục lục có liên kết bấm nhảy trực tiếp</span><span class="lang-en">Clickable Table of Contents</span></div></div>
+        <div class="gal-item"><img class="zoomable" src="images/04_Hinh_1_1_Giao_Dien_NCBI_VN.png" alt="Hình 1.1 giao diện trang chủ NCBI"><div class="gal-cap"><span class="lang-vi">Hình 1.1: Giao diện thật NCBI có đường gióng</span><span class="lang-en">Live NCBI screenshot with callouts (VN)</span></div></div>
+        <div class="gal-item"><img class="zoomable" src="images/05_Trang_Mau_Hop_Chu_Thich_VN.png" alt="Trang mẫu hộp chú thích và bảng"><div class="gal-cap"><span class="lang-vi">Bảng Booktabs và hộp chú thích chuẩn sách in</span><span class="lang-en">Clean Booktabs &amp; editorial callout boxes</span></div></div>
+        <div class="gal-item"><img class="zoomable" src="images/06_Bang_15_Loi_Thuong_Gap_18_5_VN.png" alt="Bảng xử lý 15 lỗi thường gặp Mục 18.5"><div class="gal-cap"><span class="lang-vi">Mục 18.5: Bảng xử lý 15 lỗi NCBI thường gặp</span><span class="lang-en">Section 18.5: 15-error troubleshooting table</span></div></div>
+        <div class="gal-item"><img class="zoomable" src="images/07_Figure_1_1_NCBI_Interface_EN.png" alt="Figure 1.1 English annotated NCBI screenshot"><div class="gal-cap"><span class="lang-vi">Phiên bản tiếng Anh với 75 ảnh chú thích riêng</span><span class="lang-en">Figure 1.1: English annotated interface</span></div></div>
+      </div>
+    </section>
+
+    <section id="toc">
+      <div class="sec-head">
+        <h2><span class="lang-vi">Mục lục chi tiết 9 Phần · 28 Chương &amp; 8 Phụ lục</span><span class="lang-en">Full Structure: 9 Parts, 28 Chapters &amp; 8 Appendices</span></h2>
+        <p><span class="lang-vi">Bấm vào từng Phần để mở danh sách chương.</span><span class="lang-en">Click any Part to expand its chapters.</span></p>
+      </div>
+      
+    <details class="part-card" open>
+      <summary>
+        <span class="part-badge">PART I</span>
+        <span class="part-title lang-vi">TỔNG QUAN HỆ THỐNG NCBI VÀ TÌM KIẾM CƠ BẢN</span>
+        <span class="part-title lang-en">OVERVIEW OF THE NCBI ECOSYSTEM AND CORE SEARCH</span>
+      </summary>
+      <div class="part-body">
+        <ul class="ch-list lang-vi"><li><span class="ch-num">Chương 01</span> Giới thiệu hệ thống NCBI và cách chọn cơ sở dữ liệu</li><li><span class="ch-num">Chương 02</span> Hệ thống mã định danh trên NCBI: Accession.Version, BioProject và BioSample</li><li><span class="ch-num">Chương 03</span> Cú pháp tìm kiếm Entrez và tài khoản My NCBI</li></ul>
+        <ul class="ch-list lang-en"><li><span class="ch-num">Chapter 01</span> Introduction to NCBI Databases and Database Selection</li><li><span class="ch-num">Chapter 02</span> NCBI Identifier Systems: Accession.Version, BioProject, and BioSample</li><li><span class="ch-num">Chapter 03</span> Entrez Search Syntax and My NCBI Account Management</li></ul>
+      </div>
+    </details>
+
+    <details class="part-card" open>
+      <summary>
+        <span class="part-badge">PART II</span>
+        <span class="part-title lang-vi">TÌM KIẾM VÀ KHAI THÁC TÀI LIỆU KHOA HỌC</span>
+        <span class="part-title lang-en">SEARCHING AND MINING SCIENTIFIC LITERATURE</span>
+      </summary>
+      <div class="part-body">
+        <ul class="ch-list lang-vi"><li><span class="ch-num">Chương 04</span> Tìm kiếm và lọc tài liệu y sinh trên PubMed</li><li><span class="ch-num">Chương 05</span> PubMed Central (PMC), NCBI Bookshelf và GeneReviews</li></ul>
+        <ul class="ch-list lang-en"><li><span class="ch-num">Chapter 04</span> Searching and Filtering Biomedical Literature on PubMed</li><li><span class="ch-num">Chapter 05</span> PubMed Central (PMC), NCBI Bookshelf, and GeneReviews</li></ul>
+      </div>
+    </details>
+
+    <details class="part-card">
+      <summary>
+        <span class="part-badge">PART III</span>
+        <span class="part-title lang-vi">PHÂN LOẠI, GENE, TRÌNH TỰ VÀ HỆ GENE</span>
+        <span class="part-title lang-en">TAXONOMY, GENES, SEQUENCES, AND GENOMES</span>
+      </summary>
+      <div class="part-body">
+        <ul class="ch-list lang-vi"><li><span class="ch-num">Chương 06</span> NCBI Taxonomy: Xác định đơn vị phân loại và bảng mã di truyền</li><li><span class="ch-num">Chương 07</span> NCBI Gene, Datasets Gene và chuẩn phiên mã MANE Select</li><li><span class="ch-num">Chương 08</span> Nucleotide, GenBank Flat File, FASTA và ORFfinder</li><li><span class="ch-num">Chương 09</span> Hệ gene toàn phần: Datasets Genome, GDV, CGV và NCBI Virus</li></ul>
+        <ul class="ch-list lang-en"><li><span class="ch-num">Chapter 06</span> NCBI Taxonomy: Resolving Biological Taxa and Genetic Code Tables</li><li><span class="ch-num">Chapter 07</span> NCBI Gene, Datasets Gene, and the MANE Select Transcript Standard</li><li><span class="ch-num">Chapter 08</span> Nucleotide, GenBank Flat File, FASTA, and ORFfinder</li><li><span class="ch-num">Chapter 09</span> Whole Genomes: Datasets Genome, GDV, CGV, and NCBI Virus</li></ul>
+      </div>
+    </details>
+
+    <details class="part-card">
+      <summary>
+        <span class="part-badge">PART IV</span>
+        <span class="part-title lang-vi">SO SÁNH TRÌNH TỰ VÀ THIẾT KẾ MỒI PCR</span>
+        <span class="part-title lang-en">SEQUENCE ALIGNMENT AND PCR PRIMER DESIGN</span>
+      </summary>
+      <div class="part-body">
+        <ul class="ch-list lang-vi"><li><span class="ch-num">Chương 10</span> BLAST: Thuật toán, cơ sở dữ liệu và thiết lập tìm kiếm</li><li><span class="ch-num">Chương 11</span> Phân tích kết quả BLAST và các lỗi định danh loài thường gặp</li><li><span class="ch-num">Chương 12</span> Primer-BLAST: Thiết kế mồi PCR và kiểm tra độ đặc hiệu</li></ul>
+        <ul class="ch-list lang-en"><li><span class="ch-num">Chapter 10</span> BLAST: Algorithms, Databases, and Search Configuration</li><li><span class="ch-num">Chapter 11</span> Interpreting BLAST Results and Common Species-Identification Errors</li><li><span class="ch-num">Chapter 12</span> Primer-BLAST: PCR Primer Design and Specificity Verification</li></ul>
+      </div>
+    </details>
+
+    <details class="part-card">
+      <summary>
+        <span class="part-badge">PART V</span>
+        <span class="part-title lang-vi">PROTEIN, CẤU TRÚC 3D, DI TRUYỀN Y HỌC, BIỂU HIỆN GENE VÀ HÓA DƯỢC</span>
+        <span class="part-title lang-en">PROTEINS, 3D STRUCTURES, CLINICAL GENETICS, GENE EXPRESSION, AND CHEMINFORMATICS</span>
+      </summary>
+      <div class="part-body">
+        <ul class="ch-list lang-vi"><li><span class="ch-num">Chương 13</span> Protein, miền bảo tồn CDD và cấu trúc 3D trên iCn3D</li><li><span class="ch-num">Chương 14</span> Di truyền y học trên NCBI: dbSNP, ALFA, ClinVar, OMIM và MedGen</li><li><span class="ch-num">Chương 15</span> Dữ liệu biểu hiện gene và giải trình tự: GEO, GEO2R và SRA</li><li><span class="ch-num">Chương 16</span> PubChem: Cấu trúc hợp chất, tính chất lý–hóa và an toàn hóa chất</li></ul>
+        <ul class="ch-list lang-en"><li><span class="ch-num">Chapter 13</span> Proteins, Conserved Domains (CDD), and 3D Structures in iCn3D</li><li><span class="ch-num">Chapter 14</span> Medical Genetics on NCBI: dbSNP, ALFA, ClinVar, OMIM, and MedGen</li><li><span class="ch-num">Chapter 15</span> Gene Expression and Sequencing Data: GEO, GEO2R, and SRA</li><li><span class="ch-num">Chapter 16</span> PubChem: Chemical Structures, Physicochemical Properties, and Chemical Safety</li></ul>
+      </div>
+    </details>
+
+    <details class="part-card">
+      <summary>
+        <span class="part-badge">PART VI</span>
+        <span class="part-title lang-vi">TẢI DỮ LIỆU HÀNG LOẠT, NỘP DỮ LIỆU VÀ QUY TRÌNH TỔNG HỢP</span>
+        <span class="part-title lang-en">BATCH RETRIEVAL, DATA SUBMISSION, AND INTEGRATED WORKFLOWS</span>
+      </summary>
+      <div class="part-body">
+        <ul class="ch-list lang-vi"><li><span class="ch-num">Chương 17</span> Truy xuất dữ liệu hàng loạt và nộp dữ liệu lên NCBI</li><li><span class="ch-num">Chương 18</span> Bốn quy trình liên kết đa công cụ và bảng tra lỗi theo triệu chứng</li></ul>
+        <ul class="ch-list lang-en"><li><span class="ch-num">Chapter 17</span> Bulk Data Retrieval and Data Submission to NCBI</li><li><span class="ch-num">Chapter 18</span> Four Integrated Multi-Tool Workflows and Symptom-Based Troubleshooting</li></ul>
+      </div>
+    </details>
+
+    <details class="part-card">
+      <summary>
+        <span class="part-badge">PART VII</span>
+        <span class="part-title lang-vi">VI SINH DỊCH TỄ, ĐA CĂN GIÓNG, BIẾN THỂ CẤU TRÚC VÀ CÔNG CỤ CHUYÊN BIỆT</span>
+        <span class="part-title lang-en">MICROBIAL EPIDEMIOLOGY, MULTIPLE ALIGNMENT, STRUCTURAL VARIANTS, AND SPECIALIZED TOOLS</span>
+      </summary>
+      <div class="part-body">
+        <ul class="ch-list lang-vi"><li><span class="ch-num">Chương 19</span> Dịch tễ học phân tử: NCBI Virus, Isolates Browser và MicroBIGG-E</li><li><span class="ch-num">Chương 20</span> Đa căn gióng protein với COBALT, NCBI MSA Viewer và cây phát sinh loài</li><li><span class="ch-num">Chương 21</span> Biến thể cấu trúc, vùng điều hòa và dữ liệu có kiểm soát: dbVar, RefSeqFE, dbGaP và Sequence Viewer</li><li><span class="ch-num">Chương 22</span> Căn gióng vượt intron và chú giải hệ gene: Magic-BLAST, Splign, IgBLAST, PGAP và EGAPx</li></ul>
+        <ul class="ch-list lang-en"><li><span class="ch-num">Chapter 19</span> Molecular Epidemiology: NCBI Virus, Isolates Browser, and MicroBIGG-E</li><li><span class="ch-num">Chapter 20</span> Protein Multiple Sequence Alignment with COBALT, NCBI MSA Viewer, and Phylogenetic Trees</li><li><span class="ch-num">Chapter 21</span> Structural Variation, Regulatory Elements, and Controlled Human Data: dbVar, RefSeqFE, dbGaP, and Sequence Viewer</li><li><span class="ch-num">Chapter 22</span> Spliced Alignment and Genome Annotation: Magic-BLAST, Splign, IgBLAST, PGAP, and EGAPx</li></ul>
+      </div>
+    </details>
+
+    <details class="part-card">
+      <summary>
+        <span class="part-badge">PART VIII</span>
+        <span class="part-title lang-vi">HÓA TIN HỌC NÂNG CAO VÀ TỰ ĐỘNG HÓA DÒNG LỆNH</span>
+        <span class="part-title lang-en">ADVANCED CHEMINFORMATICS AND COMMAND-LINE AUTOMATION</span>
+      </summary>
+      <div class="part-body">
+        <ul class="ch-list lang-vi"><li><span class="ch-num">Chương 23</span> PubChem nâng cao và thử nghiệm lâm sàng: BioAssay, Identifier Exchange, PUG REST và ClinicalTrials.gov</li><li><span class="ch-num">Chương 24</span> Tự động hóa dòng lệnh với EDirect, SRA Toolkit, Python, R và BLAST+ cục bộ</li></ul>
+        <ul class="ch-list lang-en"><li><span class="ch-num">Chapter 23</span> Advanced PubChem and Clinical Trials: BioAssay, Identifier Exchange, PUG REST, and ClinicalTrials.gov</li><li><span class="ch-num">Chapter 24</span> Command-Line Automation with EDirect, SRA Toolkit, Python, R, and Local BLAST+</li></ul>
+      </div>
+    </details>
+
+    <details class="part-card">
+      <summary>
+        <span class="part-badge">PART IX</span>
+        <span class="part-title lang-vi">BỐN BÀI TẬP DỰ ÁN TỔNG HỢP</span>
+        <span class="part-title lang-en">FOUR INTEGRATED CAPSTONE PROJECTS</span>
+      </summary>
+      <div class="part-body">
+        <ul class="ch-list lang-vi"><li><span class="ch-num">Chương 25</span> Bài tập dự án 1: Trích xuất vùng hệ gene đậu nành và tệp chú giải GFF3</li><li><span class="ch-num">Chương 26</span> Bài tập dự án 2: Lập bảng thiết kế mẫu RNA-seq sạch từ GEO, BioSample và SRA</li><li><span class="ch-num">Chương 27</span> Bài tập dự án 3: Thẩm định biến thể có nhận định mâu thuẫn trên ClinVar</li><li><span class="ch-num">Chương 28</span> Bài tập dự án 4: Tổng hợp bằng chứng thuốc ba tầng từ BioAssay đến lâm sàng</li></ul>
+        <ul class="ch-list lang-en"><li><span class="ch-num">Chapter 25</span> Capstone Project 1: Extracting a Soybean Genomic Region and GFF3 Annotation Package</li><li><span class="ch-num">Chapter 26</span> Capstone Project 2: Building an Audited RNA-Seq Sample Sheet from GEO, BioSample, and SRA</li><li><span class="ch-num">Chapter 27</span> Capstone Project 3: Auditing Conflicting Variant Classifications in ClinVar</li><li><span class="ch-num">Chapter 28</span> Capstone Project 4: Synthesizing Three-Tier Drug Evidence from BioAssay to Clinic</li></ul>
+      </div>
+    </details>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2><span class="lang-vi">Lời gửi gắm từ tác giả</span><span class="lang-en">A Note from the Author</span></h2>
+      </div>
+      <div class="preface-box">
+        <p class="lang-vi">Giáo trình này ra đời từ một mong muốn giản dị: giúp sinh viên, học viên và người làm khoa học tại Việt Nam tiếp cận kho dữ liệu sinh học mở của thế giới thật bài bản. Tôi mong rằng khi các bạn trẻ tự tin sử dụng những công cụ được dùng rộng rãi trên thế giới, các bạn có thể theo đuổi câu hỏi nghiên cứu của mình. Từ đó, thế hệ trẻ có thể đưa Việt Nam vươn xa và góp phần vào sự phát triển của nền khoa học Việt Nam.</p>
+        <p class="lang-en">This book grows from a simple wish: to help students and researchers in Vietnam work with global open biological databases clearly and independently from day one. I hope that as young researchers grow comfortable with tools used around the world, they can pursue their own research questions, help Vietnam reach further, and contribute to the progress of science in Vietnam.</p>
+        <div class="preface-sig">Lưu Diệu Kiên (Luu Dieu Kien), TP. Hồ Chí Minh, tháng 12 năm 2026.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2><span class="lang-vi">Cách trích dẫn &amp; Giấy phép mở</span><span class="lang-en">Citation &amp; Open License</span></h2>
+      </div>
+      <div class="cite-box">Lưu Diệu Kiên (2026). Hướng dẫn sử dụng NCBI toàn tập cho người mới (Ấn bản 28) / The Complete Guide to NCBI for Beginners (English Edition v1.1). Open-access bilingual textbook. License: CC BY-NC-SA 4.0. Available at: https://diudangbio-dot.github.io/ncbi-handbook/</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Lưu Diệu Kiên (Luu Dieu Kien) · Released under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · Free for students, researchers, and self-learners worldwide.</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox"><img id="lbImg" src="" alt="Preview"></div>
+  <script>
+    const btn = document.getElementById('langToggle');
+    btn.addEventListener('click', () => document.body.classList.toggle('en'));
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    document.querySelectorAll('.zoomable').forEach(img => {
+      img.addEventListener('click', () => { lbImg.src = img.src; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+  </script>
+</body>
+</html>
