@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đang chuyển tới kho sách NCBI (Google Drive)...</title>
+  <meta name="robots" content="noindex">
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=https://drive.google.com/drive/folders/1jpz7LgYMC3OokiEsf-1TZFiytOfqDLL-">
+  </noscript>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #081628;
+      color: #e6eef8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 20px;
+    }
+    .box { max-width: 460px; }
+    a { color: #e2b45b; text-decoration: underline; }
+    .sub { color: #9cb4d0; font-size: 14px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <p>Đang chuyển tới thư mục tải sách <strong>Hướng dẫn sử dụng NCBI toàn tập</strong> trên Google Drive...</p>
+    <p class="sub">Nếu trình duyệt không tự chuyển, bấm vào đây: <a href="https://drive.google.com/drive/folders/1jpz7LgYMC3OokiEsf-1TZFiytOfqDLL-">Mở Google Drive</a></p>
+  </div>
+  <script>
+    (function () {
+      var target = "https://drive.google.com/drive/folders/1jpz7LgYMC3OokiEsf-1TZFiytOfqDLL-";
+      var redirected = false;
+      function go() {
+        if (redirected) return;
+        redirected = true;
+        window.location.replace(target);
+      }
+      var img = new Image();
+      img.onload = go;
+      img.onerror = go;
+      img.src = "https://hits.sh/diudangbio-dot.github.io/ncbi-handbook/drive.svg?view=1&t=" + Date.now();
+      setTimeout(go, 450);
+    })();
+  </script>
+</body>
+</html>
